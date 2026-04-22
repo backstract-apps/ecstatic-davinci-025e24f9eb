@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecstatic-davinci-025e24f9eb-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: ecstatic-davinci-025e24f9eb
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

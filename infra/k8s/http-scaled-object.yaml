@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: ecstatic-davinci-025e24f9eb-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-17338a-coll-838d9b31a3044cdeb8b230ef975a690c/ # e.g. /infallible-naveen-... ecstatic-davinci-025e24f9eb/
+  scaleTargetRef:
+    name: ecstatic-davinci-025e24f9eb-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: ecstatic-davinci-025e24f9eb-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
